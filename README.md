@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="./frontend/public/lumina-logo.png" alt="Lumina Logo" width="72" height="72" />
+</p>
+
 # Lumina v5.0 | Workspace & Enterprise Admin Template
 
 **Lumina** adalah template workspace dan admin panel modern berbasis **React 19**, **TypeScript**, dan **Tailwind CSS v4** yang memadukan kelengkapan struktur modul **AdminLTE (v3 & v4)** dengan estetika presisi ala workspace modern (*True Carbon Obsidian* & *Warm Alabaster*).

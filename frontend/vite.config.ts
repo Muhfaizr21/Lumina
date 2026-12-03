@@ -12,6 +12,7 @@ function phosphorCsrSubpathPlugin(): Plugin {
 
   return {
     name: 'lumina-phosphor-csr-subpath',
+    apply: 'build',
     enforce: 'pre',
     transform(code, id) {
       if (
@@ -22,39 +23,42 @@ function phosphorCsrSubpathPlugin(): Plugin {
       }
 
       let mutated = false;
-      const transformed = code.replace(importRegex, (_full, specifiers: string) => {
-        const lines: string[] = [];
-        const parts = specifiers
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean);
+      const transformed = code.replace(
+        importRegex,
+        (_full, specifiers: string) => {
+          const lines: string[] = [];
+          const parts = specifiers
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
 
-        for (const part of parts) {
-          if (part.startsWith('type ')) {
-            lines.push(
-              `import { ${part} } from '@phosphor-icons/react/dist/lib/types';`,
-            );
-            continue;
+          for (const part of parts) {
+            if (part.startsWith('type ')) {
+              lines.push(
+                `import { ${part} } from '@phosphor-icons/react/dist/lib/types';`,
+              );
+              continue;
+            }
+            const [imported, local] = part.split(/\s+as\s+/).map((s) => s.trim());
+            if (imported === 'Icon' || imported === 'IconProps') {
+              lines.push(
+                `import type { ${part} } from '@phosphor-icons/react/dist/lib/types';`,
+              );
+            } else if (local) {
+              lines.push(
+                `import { ${imported} as ${local} } from '@phosphor-icons/react/dist/csr/${imported}';`,
+              );
+            } else {
+              lines.push(
+                `import { ${imported} } from '@phosphor-icons/react/dist/csr/${imported}';`,
+              );
+            }
           }
-          const [imported, local] = part.split(/\s+as\s+/).map((s) => s.trim());
-          if (imported === 'Icon' || imported === 'IconProps') {
-            lines.push(
-              `import type { ${part} } from '@phosphor-icons/react/dist/lib/types';`,
-            );
-          } else if (local) {
-            lines.push(
-              `import { ${imported} as ${local} } from '@phosphor-icons/react/dist/csr/${imported}';`,
-            );
-          } else {
-            lines.push(
-              `import { ${imported} } from '@phosphor-icons/react/dist/csr/${imported}';`,
-            );
-          }
-        }
 
-        mutated = true;
-        return lines.join('\n');
-      });
+          mutated = true;
+          return lines.join('\n');
+        },
+      );
 
       return mutated ? { code: transformed, map: null } : null;
     },
@@ -63,17 +67,28 @@ function phosphorCsrSubpathPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [phosphorCsrSubpathPlugin(), react(), tailwindcss()],
+  resolve: {
+    dedupe: ['react', 'react-dom', 'react-is'],
+  },
   optimizeDeps: {
     include: [
       'react',
+      'react/jsx-runtime',
+      'react/jsx-dev-runtime',
       'react-dom',
+      'react-dom/client',
       'react-is',
       'motion/react',
       'sonner',
       'clsx',
       'tailwind-merge',
+      'recharts',
+      '@tanstack/react-table',
+      '@dnd-kit/core',
+      '@dnd-kit/sortable',
+      '@dnd-kit/utilities',
+      '@phosphor-icons/react',
     ],
-    exclude: ['@phosphor-icons/react'],
   },
   build: {
     target: 'es2022',

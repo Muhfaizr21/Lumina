@@ -95,11 +95,16 @@ export function ExtrasPage() {
             {/* Left Form Pane */}
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
               <div>
-                <div className="flex items-center gap-2.5">
-                  <LuminaLogo size={28} />
-                  <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
-                    Lumina Workspace
-                  </span>
+                <div className="flex items-center gap-3">
+                  <LuminaLogo size={36} />
+                  <div>
+                    <span className="block text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+                      Lumina
+                    </span>
+                    <span className="block text-[11px] text-[var(--text-muted)]">
+                      Enterprise Workspace v5.0
+                    </span>
+                  </div>
                 </div>
 
                 <h2 className="mt-6 text-xl font-semibold tracking-tight text-[var(--text-primary)]">

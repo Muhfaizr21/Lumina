@@ -17,6 +17,7 @@ import {
 import { useToast } from '../../context/ToastContext';
 import type { NavItemConfig } from '../../types/navigation';
 import { cn } from '../../utils/cn';
+import { LuminaLogo } from './LuminaLogo';
 import { SidebarTreeItem } from './SidebarTreeItem';
 
 function filterNavItems(
@@ -92,9 +93,10 @@ export function Sidebar({ onOpenNewWorkItem }: SidebarProps) {
   const sidebarContent = (
     <div className="flex h-full flex-col bg-[var(--bg-surface)]">
       <div className="flex h-14 items-center justify-between border-b border-[var(--border-hairline)] px-4">
-        <div className="flex items-center gap-2">
-          <span className="text-[13.5px] font-semibold tracking-tight text-[var(--text-primary)]">
-            Projects
+        <div className="flex items-center gap-2.5">
+          <LuminaLogo size={24} className="rounded-lg md:hidden" />
+          <span className="text-[14px] font-semibold tracking-tight text-[var(--text-primary)]">
+            Lumina
           </span>
           <span className="font-mono-code rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0 text-[10px] text-[var(--text-muted)]">
             v5.0
