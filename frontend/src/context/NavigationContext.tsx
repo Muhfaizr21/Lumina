@@ -25,6 +25,24 @@ function isValidRouteId(candidate: unknown): candidate is RouteId {
   );
 }
 
+/** Builds a same-origin URL and collapses leading slashes so `//path` is never treated as a host. */
+function getSafeSameOriginUrl(): string {
+  const normalizedPath =
+    window.location.pathname.replace(/^\/+/, '/') || '/';
+  return `${window.location.origin}${normalizedPath}${window.location.search}`;
+}
+
+function syncHistoryState(
+  method: 'replaceState' | 'pushState',
+  state: LuminaHistoryState,
+): void {
+  try {
+    window.history[method](state, '', getSafeSameOriginUrl());
+  } catch {
+    window.history[method](state, '');
+  }
+}
+
 interface NavigationContextValue {
   surfaceMode: AppSurfaceMode;
   activeRoute: RouteId;
@@ -49,12 +67,10 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Strip any legacy #/demo hash on initial load/refresh so URL stays clean on Landing
-    const cleanUrl = window.location.pathname + window.location.search;
-    window.history.replaceState(
-      { luminaSurface: 'landing', route: 'dashboard-v1' } satisfies LuminaHistoryState,
-      '',
-      cleanUrl,
-    );
+    syncHistoryState('replaceState', {
+      luminaSurface: 'landing',
+      route: 'dashboard-v1',
+    });
 
     const handlePopState = (event: PopStateEvent) => {
       const state = (event.state ?? null) as LuminaHistoryState | null;
@@ -76,36 +92,24 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const navigate = useCallback((route: RouteId) => {
     setSurfaceMode('demo');
     setActiveRoute(route);
-    const cleanUrl = window.location.pathname + window.location.search;
-    window.history.replaceState(
-      { luminaSurface: 'demo', route } satisfies LuminaHistoryState,
-      '',
-      cleanUrl,
-    );
+    syncHistoryState('replaceState', { luminaSurface: 'demo', route });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const openDemo = useCallback((route: RouteId = 'dashboard-v1') => {
     setSurfaceMode('demo');
     setActiveRoute(route);
-    const cleanUrl = window.location.pathname + window.location.search;
-    window.history.pushState(
-      { luminaSurface: 'demo', route } satisfies LuminaHistoryState,
-      '',
-      cleanUrl,
-    );
+    syncHistoryState('pushState', { luminaSurface: 'demo', route });
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const openLanding = useCallback(() => {
     setCommandPaletteOpen(false);
     setSurfaceMode('landing');
-    const cleanUrl = window.location.pathname + window.location.search;
-    window.history.pushState(
-      { luminaSurface: 'landing', route: 'dashboard-v1' } satisfies LuminaHistoryState,
-      '',
-      cleanUrl,
-    );
+    syncHistoryState('pushState', {
+      luminaSurface: 'landing',
+      route: 'dashboard-v1',
+    });
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
