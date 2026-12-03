@@ -134,7 +134,7 @@ export function CommandPalette() {
                   setSelectedIndex(0);
                 }}
                 aria-label="Search commands and pages"
-                placeholder="Jump to a view, AdminLTE module, or work item..."
+                placeholder="Jump to a view, Lumina module, or work item..."
                 className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
               />
               <button

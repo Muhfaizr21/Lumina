@@ -59,7 +59,7 @@ export function WidgetsPage() {
           Widgets
         </h1>
         <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-          AdminLTE-style Info Boxes, Collapsible Cards, and Direct Chat widget.
+          Lumina metric boxes, collapsible surface cards, and direct team chat widget.
         </p>
       </div>
 
@@ -119,7 +119,7 @@ export function WidgetsPage() {
         <div className="space-y-4">
           <Card
             title="Collapsible status card"
-            subtitle="Supports AdminLTE collapse behavior"
+            subtitle="Supports Lumina smooth collapse behavior"
             collapsible
             surface="elevated"
           >
@@ -131,7 +131,7 @@ export function WidgetsPage() {
 
           <Card
             title="Dismissible alert card"
-            subtitle="Supports AdminLTE remove control"
+            subtitle="Supports instant card dismissal control"
             collapsible
             removable
             surface="elevated"

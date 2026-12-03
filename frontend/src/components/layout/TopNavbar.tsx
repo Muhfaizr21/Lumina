@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  ArrowLeft,
   Bell,
   Desktop,
   DownloadSimple,
@@ -34,7 +35,8 @@ export function TopNavbar({
   inspectorVisible,
   onToggleInspector,
 }: TopNavbarProps) {
-  const { activeRoute, navigate, setCommandPaletteOpen } = useNavigation();
+  const { activeRoute, navigate, openLanding, setCommandPaletteOpen } =
+    useNavigation();
   const { config, toggleSidebar, setMobileSidebarOpen } = useLayout();
   const { mode, cycleTheme } = useTheme();
   const { pushToast } = useToast();
@@ -190,6 +192,17 @@ export function TopNavbar({
       </button>
 
       <div className="flex shrink-0 items-center gap-1.5">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={openLanding}
+          aria-label="Kembali ke Landing Page"
+          title="Kembali ke Landing Page"
+          leftIcon={<ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />}
+        >
+          <span className="hidden md:inline">Landing</span>
+        </Button>
+
         <Button
           variant="outline"
           size="sm"

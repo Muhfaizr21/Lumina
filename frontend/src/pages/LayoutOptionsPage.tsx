@@ -52,7 +52,7 @@ export function LayoutOptionsPage() {
             Layout Options
           </h1>
           <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-            Live AdminLTE layout presets, fixed regions, and theme mode controls.
+            Live Lumina shell presets, pinned regions, and dual-surface theme controls.
           </p>
         </div>
         <Button

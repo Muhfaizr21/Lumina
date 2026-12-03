@@ -375,7 +375,7 @@ const HIERARCHY_NODES: Record<1 | 2 | 3, HierarchyMeta> = {
     quotaLabel: '49h / 60h allocated',
     childCount: 0,
     summary:
-      'Leaf execution pod inside the 3-level AdminLTE treeview hierarchy with granular feature flags, canary rollout rules, and isolated telemetry.',
+      'Leaf execution pod inside the 3-level Lumina namespace hierarchy with granular feature flags, canary rollout rules, and isolated telemetry.',
   },
 };
 
@@ -654,7 +654,7 @@ export function MultiLevelPage({ level }: { level: 1 | 2 | 3 }) {
 
         <div className="space-y-4 lg:col-span-5">
           <Card
-            title="AdminLTE 3-Level Tree Topology"
+            title="Lumina 3-Level Namespace Topology"
             subtitle="Click any node to jump directly to that depth"
             surface="elevated"
             headerAction={<Stack className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />}

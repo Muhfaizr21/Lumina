@@ -4,7 +4,7 @@
 
 # Lumina v5.0 | Workspace & Enterprise Admin Template
 
-**Lumina** adalah template workspace dan admin panel modern berbasis **React 19**, **TypeScript**, dan **Tailwind CSS v4** yang memadukan kelengkapan struktur modul **AdminLTE (v3 & v4)** dengan estetika presisi ala workspace modern (*True Carbon Obsidian* & *Warm Alabaster*).
+**Lumina** adalah sistem ruang kerja presisi (*Precision Operational Workspace*) dan konsol enterprise berbasis **React 19**, **TypeScript 7**, serta **Tailwind CSS v4** dengan bahasa desain khas **True Carbon Obsidian** & **Warm Alabaster**.
 
 Dirancang dengan prinsip **Clean Code**, **SOLID**, aksesibilitas **WCAG AA**, serta optimasi bundling **Vite 8 (Rolldown)** sehingga ukuran bundel inti tetap ringan (`~23 kB` gzip) dan perpindahan halaman terasa instan.
 
@@ -12,14 +12,18 @@ Dirancang dengan prinsip **Clean Code**, **SOLID**, aksesibilitas **WCAG AA**, s
 
 ## Fitur Utama
 
-### 1. Shell & Navigasi Arsitektural
+### 1. Linear-Inspired Landing Page & Live Demo Launcher
+- **Bounded Context Terisolasi (`src/landing/`)**: Landing page arsitektural yang memuat panduan instalasi cepat, spesifikasi SOLID/DDD, changelog, serta peluncur **Live Preview** interaktif ke seluruh **21 modul ekosistem Lumina**.
+- **Stylesheet Mandiri (`src/landing/styles/landing.css`)**: CSS Landing Page dipisah sepenuhnya dari `src/index.css` milik Admin Template dan di-compile menjadi berkas chunk CSS tersendiri (`LandingPage-*.css`, `3.75 kB` gzip).
+
+### 2. Shell & Navigasi Arsitektural
 - **3-Pane Workspace Shell**: Compact Icon Rail (`54px`), Collapsible Multi-Level Sidebar (`236px`), dan Contextual Right Inspector (`308px` dengan *smart auto-docking*).
 - **4 Layout Presets**: *Workspace 3-Pane*, *Collapsed Sidebar*, *Top Navigation*, dan *Boxed Container* (`1440px`), disertai opsi *Fixed Navbar* & *Fixed Footer* yang tersimpan di `localStorage`.
-- **Command Palette (`⌘K` / `Ctrl+K`)**: Pencarian cepat ke seluruh halaman, modul AdminLTE, maupun *work item* menggunakan navigasi keyboard penuh (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`).
+- **Command Palette (`⌘K` / `Ctrl+K`)**: Pencarian cepat ke seluruh halaman, modul operasional, maupun *work item* menggunakan navigasi keyboard penuh (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`).
 - **Dual Theme (WCAG AA Verified)**: Mode **Dark (True Carbon)**, **Light (Warm Alabaster)**, dan **System Auto** dengan rasio kontras terverifikasi (`5.29:1` hingga `17.17:1`).
 - **Mobile-First Drawer (`< 768px`)**: Responsif penuh tanpa *horizontal overflow* dengan *tap target* ramah sentuhan.
 
-### 2. Modul Lengkap (AdminLTE + SaaS Enterprise)
+### 3. Ekosistem 21 Modul Operasional & Enterprise
 - **Dashboards**:
   - **Workspace v1**: Ringkasan sprint, kartu metrik *micro-grid*, *Workload* ring, *Cycle Capacity* dengan *leader-lines* & *diagonal hatch*, *Team Performance*, *Recent Activity*, dan *Slide-Over Work Item Inspector*.
   - **Analytics & Telemetry v2**: Filter rentang waktu (`24h | 7d | 30d | 90d`), sparkline mulus, grafik kurva `monotone`, donut proporsional, serta tabel persentil latensi endpoint (`p50 / p95 / Apdex`).
@@ -40,7 +44,7 @@ Dirancang dengan prinsip **Clean Code**, **SOLID**, aksesibilitas **WCAG AA**, s
 - **Enterprise & Multi-Level**:
   - **Users, RBAC & API Keys**: Matriks hak akses 4 peran (*Owner, Admin, Editor, Viewer*), direktori operator, serta generator/pencabutan API Key (`lum_live_...`).
   - **System Settings**: Pengaturan identitas aplikasi, manajemen sesi perangkat aktif, kebijakan 2FA, dan pengujian *Outbound Webhook*.
-  - **Multi-Level Namespace Explorer (L1, L2, L3)**: Eksplorasi hierarki 3 tingkat bergaya treeview AdminLTE lengkap dengan pewarisan kebijakan (*cascading policy inheritance*).
+  - **Multi-Level Namespace Explorer (L1, L2, L3)**: Eksplorasi hierarki 3 tingkat rekursif lengkap dengan pewarisan kebijakan (*cascading policy inheritance*).
   - **System Documentation**: Dokumentasi arsitektur SOLID, *click-to-copy* CSS token swatches, dan referensi shortcut keyboard.
 
 ---
@@ -72,7 +76,7 @@ Dirancang dengan prinsip **Clean Code**, **SOLID**, aksesibilitas **WCAG AA**, s
 ```text
 adminV5/
 ├── DESIGN.md                        # Spesifikasi arah desain, palet, tipografi, & rasio kontras
-├── fitur.md                         # Spesifikasi lengkap menu AdminLTE & modul enterprise
+├── fitur.md                         # Spesifikasi arsitektur modul operasional & enterprise
 ├── README.md                        # Dokumentasi utama proyek Lumina
 └── frontend/
     ├── index.html                   # Entry HTML dengan non-blocking font loading
@@ -84,6 +88,12 @@ adminV5/
         ├── context/                 # Provider state terfokus: Theme, Layout, Nav, Toast, Workspace (SRP)
         ├── hooks/                   # Custom hooks reusable (localStorage, shortcut, async state)
         ├── utils/                   # Pure utilities (cn class merger, RFC 4180 CSV exporter)
+        ├── landing/                 # Bounded context Landing Page terisolasi (DDD & SOLID)
+        │   ├── domain/              # Entitas & kontrak tipe Landing Page
+        │   ├── data/                # Katalog modul demo, panduan CLI, & metrik terukur
+        │   ├── application/         # Controller hook (useLandingController)
+        │   ├── components/          # Hero 3D, Interactive Preview, Install Guide, Bento, Catalog
+        │   └── styles/landing.css   # Stylesheet mandiri (terpisah dari CSS Admin Template)
         ├── components/
         │   ├── ui/                  # Komponen dasar aksesibel (Button, Card, SegmentedTabs, SlideOver, Modal)
         │   ├── charts/              # Komponen visualisasi Recharts & Hatched Capacity

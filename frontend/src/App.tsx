@@ -1,15 +1,19 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'motion/react';
-import { AppShell } from './components/layout/AppShell';
 import { LoadingState } from './components/ui/States';
 import { LayoutProvider } from './context/LayoutContext';
-import { NavigationProvider, useNavigation } from './context/NavigationContext';
+import {
+  NavigationProvider,
+  useNavigation,
+} from './context/NavigationContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { WorkspaceDataProvider } from './context/WorkspaceDataContext';
 import { DashboardWorkspacePage } from './pages/DashboardWorkspacePage';
 import type { RouteId } from './types/navigation';
 
+const loadLanding = () => import('./landing/LandingPage');
+const loadAppShell = () => import('./components/layout/AppShell');
 const loadVariants = () => import('./pages/DashboardVariantsPage');
 const loadWidgets = () => import('./pages/WidgetsPage');
 const loadLayouts = () => import('./pages/LayoutOptionsPage');
@@ -25,6 +29,12 @@ const loadExtras = () => import('./pages/ExtrasPage');
 const loadRbacSettings = () => import('./pages/RbacAndSettingsPage');
 const loadDocsMulti = () => import('./pages/DocsAndMultiLevelPage');
 
+const LandingPage = lazy(() =>
+  loadLanding().then((m) => ({ default: m.LandingPage })),
+);
+const AppShell = lazy(() =>
+  loadAppShell().then((m) => ({ default: m.AppShell })),
+);
 const DashboardAnalyticsPage = lazy(() =>
   loadVariants().then((m) => ({ default: m.DashboardAnalyticsPage })),
 );
@@ -152,6 +162,36 @@ function ActiveRouteView() {
   );
 }
 
+/** Switches cleanly between the isolated Landing Page and the Live Admin Workspace. */
+function SurfaceRouter() {
+  const { surfaceMode, openDemo } = useNavigation();
+
+  // Warm the Admin AppShell chunk while user reads the Landing Page so clicking "Live Demo" is instantaneous
+  useEffect(() => {
+    if (surfaceMode !== 'landing') return;
+    const timer = globalThis.setTimeout(() => {
+      void loadAppShell();
+    }, 500);
+    return () => globalThis.clearTimeout(timer);
+  }, [surfaceMode]);
+
+  if (surfaceMode === 'landing') {
+    return (
+      <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#08090a' }} />}>
+        <LandingPage onOpenDemo={openDemo} />
+      </Suspense>
+    );
+  }
+
+  return (
+    <Suspense fallback={<LoadingState label="Opening Live Workspace..." />}>
+      <AppShell>
+        <ActiveRouteView />
+      </AppShell>
+    </Suspense>
+  );
+}
+
 /** Root Lumina application composing theme, layout, navigation, and workspace providers. */
 function App() {
   return (
@@ -161,9 +201,7 @@ function App() {
           <NavigationProvider>
             <ToastProvider>
               <WorkspaceDataProvider>
-                <AppShell>
-                  <ActiveRouteView />
-                </AppShell>
+                <SurfaceRouter />
               </WorkspaceDataProvider>
             </ToastProvider>
           </NavigationProvider>
