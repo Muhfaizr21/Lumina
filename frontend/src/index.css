@@ -1,1 +1,206 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-rail: #f1f1f4;
+    --bg-surface: #ffffff;
+    --bg-canvas: #f7f7f9;
+    --bg-elevated: #ffffff;
+    --bg-subtle: #f1f1f5;
+    --bg-hover: #eaeaf0;
+    --border-hairline: #e4e4e9;
+    --border-strong: #cfcfe0;
+    --text-primary: #111115;
+    --text-secondary: #52525b;
+    --text-muted: #686873;
+    --cta-bg: #18181b;
+    --cta-fg: #fafafa;
+    --cta-hover: #27272a;
+    --accent-primary: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.09);
+    --ring-focus: rgba(37, 99, 235, 0.45);
+    --hatch-color: rgba(24, 24, 27, 0.065);
+    --grid-line: rgba(24, 24, 27, 0.035);
+    --card-shadow:
+      0 1px 2px 0 rgba(9, 9, 11, 0.04),
+      0 0 0 1px rgba(9, 9, 11, 0.05);
+    --chart-grid: #e4e4e9;
+    --chart-tick: #686873;
+    --tooltip-bg: rgba(255, 255, 255, 0.96);
+    --font-sans: 'Geist', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Geist', system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .dark {
+    --bg-rail: #0d0d0f;
+    --bg-surface: #121215;
+    --bg-canvas: #151518;
+    --bg-elevated: #1b1b1f;
+    --bg-subtle: #232329;
+    --bg-hover: #292930;
+    --border-hairline: #27272d;
+    --border-strong: #36363f;
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #8e8e98;
+    --cta-bg: #f4f4f6;
+    --cta-fg: #111113;
+    --cta-hover: #e4e4e7;
+    --accent-primary: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --ring-focus: rgba(161, 161, 170, 0.45);
+    --hatch-color: rgba(255, 255, 255, 0.075);
+    --grid-line: rgba(255, 255, 255, 0.028);
+    --card-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.045),
+      0 1px 3px 0 rgba(0, 0, 0, 0.32);
+    --chart-grid: #25252b;
+    --chart-tick: #8e8e98;
+    --tooltip-bg: rgba(24, 24, 29, 0.96);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.022em;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* Refined keyboard-only focus ring without sticky mouse-click outlines */
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--bg-surface),
+      0 0 0 4px var(--ring-focus);
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Physical machined card bevel */
+.surface-machined {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--card-shadow);
+}
+
+/* Signature diagonal hatch pattern for capacity & chart tracks */
+.bg-hatched {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4.5px,
+    var(--hatch-color) 4.5px,
+    var(--hatch-color) 6px
+  );
+}
+
+/* Subtle architectural graph surface for metric overview tiles */
+.bg-micro-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Soft aurora profile banner inspired by Tessera reference */
+.bg-aurora-banner {
+  background:
+    radial-gradient(120% 140% at 12% 10%, rgba(244, 114, 182, 0.42) 0%, transparent 55%),
+    radial-gradient(100% 120% at 62% 20%, rgba(129, 140, 248, 0.38) 0%, transparent 58%),
+    radial-gradient(110% 130% at 92% 85%, rgba(251, 191, 36, 0.28) 0%, transparent 60%),
+    linear-gradient(135deg, #27272f 0%, #1c1c22 100%);
+}
+
+:root:not(.dark) .bg-aurora-banner {
+  background:
+    radial-gradient(120% 140% at 12% 10%, rgba(244, 114, 182, 0.35) 0%, transparent 55%),
+    radial-gradient(100% 120% at 62% 20%, rgba(99, 102, 241, 0.28) 0%, transparent 58%),
+    radial-gradient(110% 130% at 92% 85%, rgba(251, 191, 36, 0.32) 0%, transparent 60%),
+    linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+/* Subtle night-sky radial card for recap widget */
+.bg-recap-card {
+  background:
+    radial-gradient(110% 90% at 88% 12%, rgba(59, 130, 246, 0.18) 0%, transparent 58%),
+    radial-gradient(80% 80% at 15% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 55%),
+    var(--bg-elevated);
+}
+
+.lumina-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.lumina-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lumina-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

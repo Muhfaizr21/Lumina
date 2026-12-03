@@ -1,34 +1,176 @@
-import { useState } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { MotionConfig, motion } from 'motion/react';
+import { AppShell } from './components/layout/AppShell';
+import { LoadingState } from './components/ui/States';
+import { LayoutProvider } from './context/LayoutContext';
+import { NavigationProvider, useNavigation } from './context/NavigationContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { ToastProvider } from './context/ToastContext';
+import { WorkspaceDataProvider } from './context/WorkspaceDataContext';
+import { DashboardWorkspacePage } from './pages/DashboardWorkspacePage';
+import type { RouteId } from './types/navigation';
 
-function App() {
-  const [count, setCount] = useState(0)
+const loadVariants = () => import('./pages/DashboardVariantsPage');
+const loadWidgets = () => import('./pages/WidgetsPage');
+const loadLayouts = () => import('./pages/LayoutOptionsPage');
+const loadCharts = () => import('./pages/ChartsPage');
+const loadUIElements = () => import('./pages/UIElementsPage');
+const loadForms = () => import('./pages/FormsPage');
+const loadTables = () => import('./pages/TablesPage');
+const loadCalendar = () => import('./pages/CalendarPage');
+const loadKanban = () => import('./pages/KanbanPage');
+const loadMailbox = () => import('./pages/MailboxPage');
+const loadProjectsGallery = () => import('./pages/ProjectsAndGalleryPage');
+const loadExtras = () => import('./pages/ExtrasPage');
+const loadRbacSettings = () => import('./pages/RbacAndSettingsPage');
+const loadDocsMulti = () => import('./pages/DocsAndMultiLevelPage');
+
+const DashboardAnalyticsPage = lazy(() =>
+  loadVariants().then((m) => ({ default: m.DashboardAnalyticsPage })),
+);
+const DashboardCommercePage = lazy(() =>
+  loadVariants().then((m) => ({ default: m.DashboardCommercePage })),
+);
+const WidgetsPage = lazy(() =>
+  loadWidgets().then((m) => ({ default: m.WidgetsPage })),
+);
+const LayoutOptionsPage = lazy(() =>
+  loadLayouts().then((m) => ({ default: m.LayoutOptionsPage })),
+);
+const ChartsPage = lazy(() =>
+  loadCharts().then((m) => ({ default: m.ChartsPage })),
+);
+const UIElementsPage = lazy(() =>
+  loadUIElements().then((m) => ({ default: m.UIElementsPage })),
+);
+const FormsPage = lazy(() =>
+  loadForms().then((m) => ({ default: m.FormsPage })),
+);
+const TablesPage = lazy(() =>
+  loadTables().then((m) => ({ default: m.TablesPage })),
+);
+const CalendarPage = lazy(() =>
+  loadCalendar().then((m) => ({ default: m.CalendarPage })),
+);
+const KanbanPage = lazy(() =>
+  loadKanban().then((m) => ({ default: m.KanbanPage })),
+);
+const MailboxPage = lazy(() =>
+  loadMailbox().then((m) => ({ default: m.MailboxPage })),
+);
+const ProjectsPage = lazy(() =>
+  loadProjectsGallery().then((m) => ({ default: m.ProjectsPage })),
+);
+const GalleryPage = lazy(() =>
+  loadProjectsGallery().then((m) => ({ default: m.GalleryPage })),
+);
+const ExtrasPage = lazy(() =>
+  loadExtras().then((m) => ({ default: m.ExtrasPage })),
+);
+const RbacPage = lazy(() =>
+  loadRbacSettings().then((m) => ({ default: m.RbacPage })),
+);
+const SettingsPage = lazy(() =>
+  loadRbacSettings().then((m) => ({ default: m.SettingsPage })),
+);
+const DocsPage = lazy(() =>
+  loadDocsMulti().then((m) => ({ default: m.DocsPage })),
+);
+const MultiLevelPage = lazy(() =>
+  loadDocsMulti().then((m) => ({ default: m.MultiLevelPage })),
+);
+
+const ROUTE_VIEW_MAP: Record<RouteId, () => ReactNode> = {
+  'dashboard-v1': () => <DashboardWorkspacePage />,
+  'dashboard-v2': () => <DashboardAnalyticsPage />,
+  'dashboard-v3': () => <DashboardCommercePage />,
+  widgets: () => <WidgetsPage />,
+  'layout-options': () => <LayoutOptionsPage />,
+  charts: () => <ChartsPage />,
+  'ui-elements': () => <UIElementsPage />,
+  forms: () => <FormsPage />,
+  tables: () => <TablesPage />,
+  calendar: () => <CalendarPage />,
+  gallery: () => <GalleryPage />,
+  kanban: () => <KanbanPage />,
+  mailbox: () => <MailboxPage />,
+  projects: () => <ProjectsPage />,
+  extras: () => <ExtrasPage />,
+  rbac: () => <RbacPage />,
+  settings: () => <SettingsPage />,
+  docs: () => <DocsPage />,
+  'multi-level-1': () => <MultiLevelPage level={1} />,
+  'multi-level-2': () => <MultiLevelPage level={2} />,
+  'multi-level-3': () => <MultiLevelPage level={3} />,
+};
+
+function ActiveRouteView() {
+  const { activeRoute } = useNavigation();
+  const renderPage =
+    ROUTE_VIEW_MAP[activeRoute] ?? ROUTE_VIEW_MAP['dashboard-v1'];
+
+  // Warm lazy route chunks during browser idle time so menu navigation is 0ms instant
+  useEffect(() => {
+    const prefetchAll = () => {
+      void Promise.allSettled([
+        loadDocsMulti(),
+        loadRbacSettings(),
+        loadExtras(),
+        loadKanban(),
+        loadTables(),
+        loadVariants(),
+        loadCharts(),
+        loadWidgets(),
+        loadLayouts(),
+        loadUIElements(),
+        loadForms(),
+        loadCalendar(),
+        loadMailbox(),
+        loadProjectsGallery(),
+      ]);
+    };
+
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(prefetchAll, { timeout: 1200 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = globalThis.setTimeout(prefetchAll, 400);
+    return () => globalThis.clearTimeout(timer);
+  }, []);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-950 px-4 text-slate-100">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center shadow-xl">
-        <h1 className="text-3xl font-bold tracking-tight text-white">
-          AdminV5 Frontend
-        </h1>
-        <p className="mt-2 text-sm text-slate-400">
-          React + TypeScript + Tailwind CSS siap digunakan.
-        </p>
-
-        <div className="mt-6">
-          <button
-            type="button"
-            onClick={() => setCount((c) => c + 1)}
-            className="cursor-pointer rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-500 active:scale-95"
-          >
-            Count is {count}
-          </button>
-        </div>
-
-        <p className="mt-6 text-xs text-slate-500">
-          Edit <code className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">src/App.tsx</code> untuk mulai mengembangkan.
-        </p>
-      </div>
-    </main>
-  )
+    <Suspense fallback={<LoadingState label="Loading module..." />}>
+      <motion.div
+        key={activeRoute}
+        initial={{ opacity: 0, y: 4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {renderPage()}
+      </motion.div>
+    </Suspense>
+  );
 }
 
-export default App
+/** Root Lumina application composing theme, layout, navigation, and workspace providers. */
+function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <LayoutProvider>
+          <NavigationProvider>
+            <ToastProvider>
+              <WorkspaceDataProvider>
+                <AppShell>
+                  <ActiveRouteView />
+                </AppShell>
+              </WorkspaceDataProvider>
+            </ToastProvider>
+          </NavigationProvider>
+        </LayoutProvider>
+      </ThemeProvider>
+    </MotionConfig>
+  );
+}
+
+export default App;
