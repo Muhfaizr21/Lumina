@@ -1,6 +1,6 @@
 <div align="center">
   <img src="./frontend/public/lumina-logo.png" alt="Lumina Logo" width="84" height="84" />
-  <h1>Lumina v5.0</h1>
+  <h1>Lumina</h1>
   <p><strong>Precision Operational Workspace &amp; Enterprise Console System</strong></p>
   <p>
     <img src="https://img.shields.io/badge/React-19.3-111115?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19.3" />
