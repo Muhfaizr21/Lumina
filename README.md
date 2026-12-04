@@ -1,104 +1,137 @@
-<p align="left">
-  <img src="./frontend/public/lumina-logo.png" alt="Lumina Logo" width="72" height="72" />
+<div align="center">
+  <img src="./frontend/public/lumina-logo.png" alt="Lumina Logo" width="84" height="84" />
+  <h1>Lumina v5.0</h1>
+  <p><strong>Precision Operational Workspace &amp; Enterprise Console System</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/React-19.3-111115?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19.3" />
+    <img src="https://img.shields.io/badge/TypeScript-7.0-111115?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript 7" />
+    <img src="https://img.shields.io/badge/Vite-8.4-111115?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite 8" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-111115?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS v4" />
+    <img src="https://img.shields.io/badge/Accessibility-WCAG_AA-0d1f18?style=flat-square" alt="WCAG AA Verified" />
+  </p>
+</div>
+
+<p align="center">
+  <strong>Lumina</strong> adalah sistem ruang kerja presisi dan konsol operasional enterprise berbasis <strong>React 19</strong>, <strong>TypeScript</strong>, dan <strong>Tailwind CSS v4</strong>.<br />
+  Menggabungkan pengalaman <em>product landing</em> arsitektural yang terisolasi dengan <strong>21 modul konsol interaktif</strong> dalam bahasa desain khas <em>True Carbon Obsidian</em> dan <em>Warm Alabaster</em>.
 </p>
 
-# Lumina v5.0 | Workspace & Enterprise Admin Template
-
-**Lumina** adalah sistem ruang kerja presisi (*Precision Operational Workspace*) dan konsol enterprise berbasis **React 19**, **TypeScript 7**, serta **Tailwind CSS v4** dengan bahasa desain khas **True Carbon Obsidian** & **Warm Alabaster**.
-
-Dirancang dengan prinsip **Clean Code**, **SOLID**, aksesibilitas **WCAG AA**, serta optimasi bundling **Vite 8 (Rolldown)** sehingga ukuran bundel inti tetap ringan (`~23 kB` gzip) dan perpindahan halaman terasa instan.
+<p align="center">
+  <img src="./docs/screenshots/workspace-dashboard.jpg" alt="Lumina Workspace Core v1 (True Carbon Dark)" width="100%" />
+</p>
 
 ---
 
-## Fitur Utama
+## Visual Showcase
 
-### 1. Linear-Inspired Landing Page & Live Demo Launcher
-- **Bounded Context Terisolasi (`src/landing/`)**: Landing page arsitektural yang memuat panduan instalasi cepat, spesifikasi SOLID/DDD, changelog, serta peluncur **Live Preview** interaktif ke seluruh **21 modul ekosistem Lumina**.
-- **Stylesheet Mandiri (`src/landing/styles/landing.css`)**: CSS Landing Page dipisah sepenuhnya dari `src/index.css` milik Admin Template dan di-compile menjadi berkas chunk CSS tersendiri (`LandingPage-*.css`, `3.75 kB` gzip).
-
-### 2. Shell & Navigasi Arsitektural
-- **3-Pane Workspace Shell**: Compact Icon Rail (`54px`), Collapsible Multi-Level Sidebar (`236px`), dan Contextual Right Inspector (`308px` dengan *smart auto-docking*).
-- **4 Layout Presets**: *Workspace 3-Pane*, *Collapsed Sidebar*, *Top Navigation*, dan *Boxed Container* (`1440px`), disertai opsi *Fixed Navbar* & *Fixed Footer* yang tersimpan di `localStorage`.
-- **Command Palette (`⌘K` / `Ctrl+K`)**: Pencarian cepat ke seluruh halaman, modul operasional, maupun *work item* menggunakan navigasi keyboard penuh (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`).
-- **Dual Theme (WCAG AA Verified)**: Mode **Dark (True Carbon)**, **Light (Warm Alabaster)**, dan **System Auto** dengan rasio kontras terverifikasi (`5.29:1` hingga `17.17:1`).
-- **Mobile-First Drawer (`< 768px`)**: Responsif penuh tanpa *horizontal overflow* dengan *tap target* ramah sentuhan.
-
-### 3. Ekosistem 21 Modul Operasional & Enterprise
-- **Dashboards**:
-  - **Workspace v1**: Ringkasan sprint, kartu metrik *micro-grid*, *Workload* ring, *Cycle Capacity* dengan *leader-lines* & *diagonal hatch*, *Team Performance*, *Recent Activity*, dan *Slide-Over Work Item Inspector*.
-  - **Analytics & Telemetry v2**: Filter rentang waktu (`24h | 7d | 30d | 90d`), sparkline mulus, grafik kurva `monotone`, donut proporsional, serta tabel persentil latensi endpoint (`p50 / p95 / Apdex`).
-  - **Operations & Commerce v3**: Grafik gabungan (`ComposedChart` bar + kurva SLA) dan tabel pengiriman.
-- **Components**:
-  - **Widgets**: Info Box, Collapsible & Dismissible Card, serta *Direct Chat* interaktif.
-  - **Charts**: Area, Grouped Bar, Radar, Padded Donut (`recharts`), dan Hatched Capacity Bars.
-  - **UI Elements**: Varian tombol taktil, semantic alerts, modal dialog, *SegmentedTabs* beranimasi pegas, slider, timeline, dan ribbon.
-  - **Forms & Wizard**: Validasi form *real-time*, *Tag Builder*, switch aksesibel, dan *Multi-Step Form Wizard*.
-  - **Tables & Enterprise DataGrid**: Ditenagai `@tanstack/react-table` v9 dengan multi-sort, filter status, visibilitas kolom, *multi-row selection* + *floating bulk-action bar*, dan ekspor CSV (RFC 4180).
-- **Examples & Apps**:
-  - **Kanban Board**: *Drag-and-drop* berbasis fisika (`@dnd-kit/core` & `@dnd-kit/sortable`) menggunakan mouse/trackpad maupun keyboard, lengkap dengan `DragOverlay`.
-  - **Calendar**: Perencana bulanan interaktif dan penjadwalan agenda harian.
-  - **Mailbox**: Alur *Inbox*, baca pesan, dan *Compose*.
-  - **Projects & Statement Pages**: Pelacakan progres modul, *deliverable checklist*, dan ringkasan invoice.
-  - **Gallery**: Galeri komponen dengan filter kategori dan modal *lightbox*.
-  - **Auth, Lockscreen & Diagnostic Views**: *Split-View Enterprise Sign In / Register / Password Reset* (SSO GitHub & Passkey, *Show/Hide Password*), *Session Lockscreen*, serta halaman diagnostik `404` & `500` dengan *Trace ID*.
-- **Enterprise & Multi-Level**:
-  - **Users, RBAC & API Keys**: Matriks hak akses 4 peran (*Owner, Admin, Editor, Viewer*), direktori operator, serta generator/pencabutan API Key (`lum_live_...`).
-  - **System Settings**: Pengaturan identitas aplikasi, manajemen sesi perangkat aktif, kebijakan 2FA, dan pengujian *Outbound Webhook*.
-  - **Multi-Level Namespace Explorer (L1, L2, L3)**: Eksplorasi hierarki 3 tingkat rekursif lengkap dengan pewarisan kebijakan (*cascading policy inheritance*).
-  - **System Documentation**: Dokumentasi arsitektur SOLID, *click-to-copy* CSS token swatches, dan referensi shortcut keyboard.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Architectural Landing &amp; Quickstart</strong><br />
+      <sub>Halaman publik bergaya editorial dengan CSS terisolasi (<code>landing.css</code>) dan peluncur langsung ke seluruh modul.</sub>
+      <br /><br />
+      <img src="./docs/screenshots/landing-hero.jpg" alt="Lumina Landing Hero" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>21-Module Live Preview Catalog</strong><br />
+      <sub>Pencarian instan, filter kategori, dan navigasi satu klik menuju setiap rute konsol interaktif.</sub>
+      <br /><br />
+      <img src="./docs/screenshots/landing-modules.jpg" alt="Lumina 21-Module Catalog" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Telemetry Console (Analytics v2)</strong><br />
+      <sub>Kurva throughput Recharts, rasio kanal trafik, serta tabel persentil latensi endpoint (<code>p50 / p95 / Apdex</code>).</sub>
+      <br /><br />
+      <img src="./docs/screenshots/analytics-telemetry.jpg" alt="Lumina Analytics Telemetry" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>Enterprise DataGrid (TanStack v9)</strong><br />
+      <sub>Multi-sort, visibilitas kolom, filter cepat, seleksi massal, dan ekspor CSV berstandar RFC 4180.</sub>
+      <br /><br />
+      <img src="./docs/screenshots/tanstack-datagrid.jpg" alt="Lumina TanStack DataGrid v9" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Physics Sprint Kanban</strong><br />
+      <sub>Perpindahan kartu lintas kolom berbasis <code>@dnd-kit</code> dengan dukungan pointer maupun keyboard penuh.</sub>
+      <br /><br />
+      <img src="./docs/screenshots/kanban-board.jpg" alt="Lumina Kanban Board" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>Warm Alabaster Light Mode</strong><br />
+      <sub>Dual-theme (Dark, Light, System Auto) dengan rasio kontras WCAG AA terverifikasi di seluruh komponen.</sub>
+      <br /><br />
+      <img src="./docs/screenshots/workspace-light.jpg" alt="Lumina Light Theme" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Tech Stack & Optimasi Performa
+## Mengapa Lumina?
+
+1. **Bounded Context &amp; CSS Terisolasi Penuh (DDD &amp; SOLID)**
+   - Landing page dienkapsulasi di `frontend/src/landing/` dengan stylesheet mandiri `landing.css` (`3.86 kB` gzip), terpisah total dari `index.css` milik konsol workspace.
+   - Pemisahan tanggung jawab state melalui 5 provider terfokus (`ThemeContext`, `LayoutContext`, `NavigationContext`, `ToastContext`, `WorkspaceDataContext`).
+2. **Kecepatan Muat &amp; Bundel Inti Ringan**
+   - **Direct CSR Icon Resolution** (`vite.config.ts`): Plugin pre-transform otomatis mengarahkan impor `@phosphor-icons/react` ke modul CSR individual, menjaga *entry chunk* tetap **~14.6 kB gzip**.
+   - **Isolated Vendor Chunks &amp; Idle Prefetching**: Pustaka berat (`recharts`, `@tanstack/react-table`, `@dnd-kit`, `motion`) dimuat terpisah dan dipanaskan saat *browser idle* agar perpindahan antar-modul terasa instan.
+3. **4 Preset Shell Adaptif &amp; Aksesibilitas WCAG AA**
+   - Beralih secara langsung antara mode **3-Pane Workspace**, **Collapsed Mini Rail**, **Top Navigation**, dan **Boxed Container (`1440px`)** lengkap dengan **Command Palette (`⌘K` / `Ctrl+K`)**.
+
+---
+
+## Ekosistem 21 Modul Terintegrasi
+
+| Domain | Modul Tersedia | Kapabilitas Utama |
+| :--- | :--- | :--- |
+| **Dashboards &amp; Shell** | `Workspace Core v1`, `Telemetry Console v2`, `Commerce & SLA v3`, `Adaptive Shell` | Ringkasan kapasitas 240h, grafik Recharts, kurva SLA, 4 preset tata letak |
+| **Components &amp; Data** | `Metric Widgets`, `Data Visualization`, `Design Primitives`, `Forms & Wizard`, `Enterprise Grid` | TanStack Table v9 + CSV export, multi-step wizard, tabs beranimasi pegas, Sonner toast |
+| **Operations &amp; Apps** | `Sprint Kanban`, `Release Calendar`, `Unified Inbox`, `Project Ledger`, `Media Vault`, `Identity & Diagnostics` | Drag-and-drop `@dnd-kit`, kalender sprint, split mailbox, layar Auth + `404` / `500` |
+| **Enterprise &amp; System** | `Access & RBAC`, `System Preferences`, `Architecture Guide`, `Namespace Tree (L1 - L3)` | Matriks izin 4 peran + generator API key, manajemen sesi &amp; webhook, pohon navigasi rekursif |
+
+---
+
+## Tech Stack
 
 | Kategori | Teknologi | Peran |
 | :--- | :--- | :--- |
-| **Core UI** | React 19 + TypeScript 7 | Komponen deklaratif dengan keamanan tipe penuh |
-| **Bundler** | Vite 8 (Rolldown) | Code-splitting vendor otomatis & HMR instan |
-| **Styling** | Tailwind CSS v4 | CSS custom properties (*True Carbon* & *Warm Alabaster*) |
-| **Motion** | `motion/react` | Spring physics (`layoutId`), transisi halaman, & `<MotionConfig reducedMotion="user">` |
-| **Charts** | `recharts` + `react-is` | Grafik responsif dengan custom floating tooltip |
-| **DataGrid** | `@tanstack/react-table` v9 | Headless enterprise table dengan *tree-shaken features* |
-| **Drag & Drop** | `@dnd-kit/core` + `sortable` | Kanban drag-and-drop berbasis pointer & keyboard |
-| **Notifications** | `sonner` | Stacked toast notifications |
-| **Icons** | `@phosphor-icons/react` | Ikon `duotone`, `fill`, & `regular` via *Direct CSR Subpath Plugin* |
-
-### Mengapa Loading Cepat?
-1. **Direct CSR Icon Resolution** (`vite.config.ts`): Pre-transform otomatis memetakan import `@phosphor-icons/react` langsung ke modul ikon CSR individual sehingga dev server maupun bundel produksi tidak pernah memuat 3.000+ file ikon yang tidak terpakai.
-2. **Isolated Vendor Chunks**: Pustaka berat (`recharts`, `@tanstack/react-table`, `@dnd-kit`, `motion`) dipisah ke dalam chunk vendor tersendiri agar *entry bundle* tetap sangat kecil (`~23 kB` gzip).
-3. **Idle Route Prefetching**: Modul halaman sekunder dipanaskan pada saat *browser idle* (`requestIdleCallback`) sehingga klik antar-menu terasa `0ms` tanpa jeda spinner.
-4. **Non-Blocking Font Loading**: Google Fonts (`Geist`, `Plus Jakarta Sans`, `Geist Mono`) dimuat secara asinkron tanpa menahan *First Contentful Paint*.
+| **Core UI** | React 19.3 + TypeScript 7 | Komponen deklaratif dengan keamanan tipe ketat |
+| **Bundler** | Vite 8.4 (Rolldown) | Pemisahan chunk vendor otomatis &amp; HMR cepat |
+| **Styling** | Tailwind CSS v4 | Token tema *True Carbon* &amp; *Warm Alabaster* + CSS Landing terpisah |
+| **Motion** | `motion/react` | Animasi transisi halus dengan `<MotionConfig reducedMotion="user">` |
+| **Charts** | `recharts` + `react-is` | Area, Line, Bar, Radar, Composed, dan Donut chart responsif |
+| **DataGrid** | `@tanstack/react-table` v9 | Headless table dengan *tree-shaken features* &amp; ekspor CSV |
+| **Drag &amp; Drop** | `@dnd-kit/core` + `sortable` | Papan Kanban dengan sensor pointer &amp; keyboard |
+| **Icons &amp; Toast** | `@phosphor-icons/react` + `sonner` | Ikon CSR ringan &amp; notifikasi bertumpuk |
 
 ---
 
-## Struktur Folder (Clean Code & SOLID)
+## Struktur Direktori
 
 ```text
-adminV5/
-├── DESIGN.md                        # Spesifikasi arah desain, palet, tipografi, & rasio kontras
+Lumina/
+├── DESIGN.md                        # Spesifikasi arah desain, palet warna, tipografi, & rasio kontras
 ├── fitur.md                         # Spesifikasi arsitektur modul operasional & enterprise
 ├── README.md                        # Dokumentasi utama proyek Lumina
+├── docs/screenshots/                # Tangkapan layar resolusi tinggi untuk dokumentasi
 └── frontend/
     ├── index.html                   # Entry HTML dengan non-blocking font loading
     ├── vite.config.ts               # Konfigurasi Vite 8, CSR icon plugin, & vendor chunking
     └── src/
-        ├── types/                   # Kontrak tipe domain (ISP)
-        ├── config/                  # Konfigurasi deklaratif menu, rute, & command palette (OCP)
-        ├── data/                    # Sample dataset terisolasi
-        ├── context/                 # Provider state terfokus: Theme, Layout, Nav, Toast, Workspace (SRP)
-        ├── hooks/                   # Custom hooks reusable (localStorage, shortcut, async state)
-        ├── utils/                   # Pure utilities (cn class merger, RFC 4180 CSV exporter)
         ├── landing/                 # Bounded context Landing Page terisolasi (DDD & SOLID)
         │   ├── domain/              # Entitas & kontrak tipe Landing Page
-        │   ├── data/                # Katalog modul demo, panduan CLI, & metrik terukur
+        │   ├── data/                # Katalog 21 modul demo & panduan CLI
         │   ├── application/         # Controller hook (useLandingController)
-        │   ├── components/          # Hero 3D, Interactive Preview, Install Guide, Bento, Catalog
-        │   └── styles/landing.css   # Stylesheet mandiri (terpisah dari CSS Admin Template)
-        ├── components/
-        │   ├── ui/                  # Komponen dasar aksesibel (Button, Card, SegmentedTabs, SlideOver, Modal)
-        │   ├── charts/              # Komponen visualisasi Recharts & Hatched Capacity
-        │   └── layout/              # Shell aplikasi (AppShell, IconRail, Sidebar, TopNavbar, InspectorPanel)
-        └── pages/                   # Modul halaman terpisah yang dimuat secara lazy
+        │   ├── components/          # Hero, Install CLI, Telemetry, 21-Module Grid, Diff, Footer
+        │   └── styles/landing.css   # Stylesheet mandiri (terpisah dari CSS Admin)
+        ├── config/                  # Konfigurasi deklaratif rute, sidebar, & Cmd+K (OCP)
+        ├── context/                 # Provider state terfokus (SRP)
+        ├── components/              # Primitif UI, Recharts, dan 3-Pane Shell
+        └── pages/                   # 21 modul halaman yang dimuat secara lazy
 ```
 
 ---
@@ -108,8 +141,9 @@ adminV5/
 Pastikan **Node.js v20+** dan **npm** sudah terpasang:
 
 ```bash
-# 1. Masuk ke direktori frontend
-cd frontend
+# 1. Clone repositori dan masuk ke direktori frontend
+git clone https://github.com/Muhfaizr21/Lumina.git
+cd Lumina/frontend
 
 # 2. Instal seluruh dependensi
 npm install
@@ -118,16 +152,16 @@ npm install
 npm run dev
 ```
 
-Perintah tambahan untuk produksi dan kualitas kode:
+Perintah untuk verifikasi kualitas kode dan *build* produksi:
 
 ```bash
+# Pemeriksaan statis (oxlint)
+npm run lint
+
 # Type-check TypeScript & build produksi
 npm run build
 
-# Jalankan static linter (oxlint)
-npm run lint
-
-# Pratinjau hasil build produksi secara lokal
+# Pratinjau bundel produksi secara lokal
 npm run preview
 ```
 
@@ -139,5 +173,5 @@ npm run preview
 | :--- | :--- |
 | `⌘K` / `Ctrl + K` | Membuka / menutup *Command Palette* global |
 | `Escape` | Menutup modal, *Slide-Over Drawer*, atau *Command Palette* |
-| `↑` / `↓` + `Enter` | Memilih dan membuka rute atau *work item* pada *Command Palette* |
-| `Space` + `Arrow Keys` | Memindahkan kartu pada *Kanban Board* menggunakan keyboard |
+| `↑` / `↓` + `Enter` | Memilih rute atau *work item* pada *Command Palette* |
+| `Space` + `Arrow Keys` | Memindahkan kartu pada *Sprint Kanban* menggunakan keyboard |
